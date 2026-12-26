@@ -1,40 +1,35 @@
-import { esc, arrow, mailto } from '../lib-html.mjs';
-import { schemaWebsite, schemaSoftware, schemaAutomation } from '../art/schemas.mjs';
+import { esc, arrow, contactLink, still, loop } from '../lib-html.mjs';
 
-export default function services(site) {
-  const items = [
-    { title: 'Websites & Sichtbarkeit', art: schemaWebsite(), text: 'Eine Website, auf der Menschen dein Angebot verstehen und den nächsten Schritt finden. Mit klaren Inhalten, guter Bedienung und Suchmaschinenoptimierung.', ziel: 'Dass dich Menschen finden, verstehen und ohne Umweg Kontakt aufnehmen.', tags: ['Unternehmenswebsites', 'Lokale SEO', 'Mobile Nutzung'], cta: { text: 'AK rund ums Haus ansehen', href: '#praxis' } },
-    { title: 'Individuelle Software', art: schemaSoftware(), text: 'Eine Anwendung für deine Abläufe: etwa ein Kundenportal, ein internes Werkzeug oder eine Verwaltung, in der deine Daten zusammenkommen.', ziel: 'Deine Daten und Abläufe an einem Ort, passend zu deiner Arbeit.', tags: ['Webanwendungen', 'Interne Werkzeuge', 'Schnittstellen'], cta: { text: 'Softwareprojekt besprechen', href: mailto(site, 'Projektanfrage: Individuelle Software') } },
-    { title: 'Automatisierungen & KI', art: schemaAutomation(), text: 'Wiederkehrende Aufgaben verbinden und vereinfachen. Zum Beispiel Anfragen vorsortieren, Daten übertragen oder Dokumente verarbeiten. KI dort, wo sie zur Aufgabe passt.', ziel: 'Weniger Handarbeit bei Wiederkehrendem, KI nur dort, wo sie wirklich hilft.', tags: ['Weniger Handarbeit', 'Verbundene Systeme', 'KI im Prozess'], cta: { text: 'Deinen Ablauf besprechen', href: mailto(site, 'Projektanfrage: Automatisierung & KI') } },
-  ];
-  const rows = items.map((s, i) => `<article class="service" data-service="${i}">
-      <span class="service__node" aria-hidden="true"><span class="service__fill"></span></span>
-      <figure class="schema${i === 0 ? ' is-active' : ''}" data-index="${i}" aria-hidden="true"><div class="schema__art">${s.art}</div></figure>
-      <div class="service__body${i === 0 ? ' is-current' : ''}">
-        <p class="label">Leistung 0${i + 1}</p>
-        <h3>${esc(s.title)}</h3>
-        <p class="muted">${esc(s.text)}</p>
-        <ul class="tags" aria-label="Umfang">${s.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-        <p class="ziel"><span class="label">Ziel</span>${esc(s.ziel)}</p>
-        <a class="text-link" href="${esc(s.cta.href)}">${esc(s.cta.text)} ${arrow}</a>
-      </div>
-    </article>`).join('\n');
-  return `<section id="leistungen" class="section services theme-light" data-theme="light" data-section data-label="Leistungen" aria-labelledby="leistungen-title">
-  <div class="wrap">
-    <hr class="hairline section-rule">
-    <div class="split services-head">
-      <div class="split__head">
-        <p class="label" data-reveal>Leistungen</p>
-        <h2 id="leistungen-title" data-reveal="mask">Was ich<br>für dich baue.</h2>
-      </div>
-      <div class="split__body" data-reveal>
-        <p class="lead">Du brauchst keine fertige Spezifikation. Erzähl mir, was du vorhast, was dich Zeit kostet oder was deine jetzige Software nicht kann.</p>
-        <div><a class="button" href="${esc(mailto(site))}">Deine Aufgabe besprechen ${arrow}</a></div>
-      </div>
+const SERVICES = [
+  { still: 'website', title: 'Websites', head: loop('Websites'), short: 'Dein Angebot, klar gezeigt und leicht zu finden.', cta: ['Beispiel ansehen', '/projekte/polarstahl/'],
+    text: 'Eine Website, auf der Menschen dein Angebot verstehen und den nächsten Schritt finden. Mit klaren Inhalten, guter Bedienung und Suchmaschinenoptimierung.', ziel: 'Dass dich Menschen finden, verstehen und ohne Umweg Kontakt aufnehmen.', topic: 'website' },
+  { still: 'software', title: 'Eigene Software', head: `Eigene ${loop('Software')}`, short: 'Eine Anwendung, die zu deinen Abläufen passt.', cta: ['Mehr dazu', '/leistungen/'],
+    text: 'Eine Anwendung für deine Abläufe: etwa ein Kundenportal, ein internes Werkzeug oder eine Verwaltung, in der deine Daten zusammenkommen.', ziel: 'Deine Daten und Abläufe an einem Ort, passend zu deiner Arbeit.', topic: 'software' },
+  { still: 'automation', title: 'Automatisierung', head: loop('Automatisierung'), short: 'Wiederkehrendes läuft von selbst. KI nur dort, wo sie hilft.', cta: ['Ablauf besprechen', contactLink('automation')],
+    text: 'Wiederkehrende Aufgaben verbinden und vereinfachen. Zum Beispiel Anfragen vorsortieren, Daten übertragen oder Dokumente verarbeiten. KI dort, wo sie zur Aufgabe passt.', ziel: 'Weniger Handarbeit bei Wiederkehrendem.', topic: 'automation' },
+];
+
+const PLACE = ['copy--low', 'copy--high', 'copy--low'];
+export default function services() {
+  return `<section id="leistungen" class="scene" data-section style="--n:${SERVICES.length}" aria-labelledby="leistungen-title">
+  <h2 id="leistungen-title" class="sr-only">Leistungen</h2>
+  ${SERVICES.map((s, i) => `<div class="layer" data-at="${i}"${i ? '' : ' data-gl="swarm"'}>
+    ${still(s.still)}
+    <div class="wrap copy copy--split ${PLACE[i]}">
+      <h3>${s.head}</h3>
+      <div class="copy-end"><p class="lead">${esc(s.short)}</p>
+      <a class="link" href="${esc(s.cta[1])}">${esc(s.cta[0])} ${arrow}</a></div>
     </div>
-    <div class="service-list">
-${rows}
-    </div>
-  </div>
+  </div>`).join('\n  ')}
+</section>`;
+}
+
+export function servicesPage() {
+  return `<section class="page-first" aria-labelledby="leistungen-title">
+  <div class="wrap page-title"><h1 id="leistungen-title">Was ich für dich ${loop('baue.')}</h1><p class="lead">Du brauchst keine fertige Spezifikation. Erzähl mir, was du vorhast oder was dich Zeit kostet.</p></div>
+  <div class="wrap rows">${SERVICES.map(s => `<article class="row" data-rise>
+    <div class="row-media">${still(s.still, 'still--page')}</div>
+    <div class="row-copy"><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p><p class="muted">Ziel: ${esc(s.ziel)}</p><a class="link" href="${contactLink(s.topic)}">Darüber sprechen ${arrow}</a></div>
+  </article>`).join('')}</div>
 </section>`;
 }

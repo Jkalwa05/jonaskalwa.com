@@ -1,0 +1,33 @@
+/* Projektübersicht und Projektseiten */
+.work-rows,.rows{display:grid;gap:clamp(3.5rem,7vw,11rem);padding-block:1rem var(--sec)}
+.work-row,.row{display:grid;gap:1.5rem 5vw;align-items:center;text-decoration:none}
+.work-media{overflow:hidden;border-radius:var(--radius)}
+.work-media img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.work-media--cut{border-radius:0;clip-path:polygon(0 0,100% 0,86% 100%,0 100%)}
+.work-row:nth-child(even) .work-media--cut{clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
+.work-copy,.row-copy{display:grid;gap:.6rem;justify-items:start}
+.row-copy{gap:1.1rem}
+.row-copy p{max-width:46ch}
+.work-copy h2{transition:color var(--dur-1) linear}
+.work-row:hover h2{color:var(--cyan)}
+.work-copy>span{color:var(--ink-2);max-width:38ch}
+.work-copy>.work-kind{color:var(--ink)}
+.row-media .still{max-height:70svh}
+@media (min-width:900px){.work-row,.row{grid-template-columns:minmax(0,60fr) minmax(0,35fr)}.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.work-row:nth-child(even) .work-media,.row:nth-child(even) .row-media{order:2}.work-row:nth-child(even){grid-template-columns:minmax(0,35fr) minmax(0,60fr)}}
+.case{padding-bottom:0}
+.split{display:grid;gap:1.5rem 5vw;padding-block:var(--sec)}
+.split>div{display:grid;gap:2rem;align-content:start}
+.split .lead{max-width:44ch}
+@media (min-width:900px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+.case .wrap+.wrap:has(>.shot){padding-top:clamp(1.5rem,3vw,4rem)}
+/* Überschrift und das Bild dazu gehören zusammen */
+.case .split:has(+.wrap>:is(.shot,.pair)){padding-bottom:clamp(2rem,3.5vw,5rem)}
+.pair{position:relative;padding-right:9%;padding-bottom:7%}
+.pair .shot--phone{position:absolute;right:0;bottom:0;width:22%;box-shadow:0 0 0 .4rem #000}
+.split--media{align-items:center}
+@media (min-width:900px){.split--turn{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.split--turn>.shot{order:-1}}
+.next{display:flex;align-items:baseline;flex-wrap:wrap;gap:.5rem 2rem;position:relative;z-index:1;padding-block:clamp(2.5rem,4vw,6rem);margin-top:var(--sec);border-top:1px solid var(--hair);text-decoration:none}
+.next strong{font-size:var(--fs-h2);letter-spacing:-.025em;line-height:1.1;transition:color var(--dur-1) linear}
+.next:hover strong{color:var(--cyan)}
+.next .arrow{width:1.25rem;height:1.25rem;align-self:center}
+.next span{color:var(--ink-2)}

@@ -35,7 +35,9 @@ export async function withSite(fn) {
     await waitForServer();
     let executablePath = process.env.CHROME_PATH;
     if (!executablePath) { try { await fs.access(fallbackChrome); executablePath = fallbackChrome; } catch {} }
-    browser = await chromium.launch({ executablePath, headless: true });
+    // Auf dem Mac mit echter GPU, sonst rechnet Chromium die 3D-Szenen in Software.
+    const args = process.platform === 'darwin' ? ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] : [];
+    browser = await chromium.launch({ executablePath, headless: true, args });
     const axePath = require.resolve('axe-core/axe.min.js');
     await fn({
       origin, browser,

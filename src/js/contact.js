@@ -1,7 +1,7 @@
 // Adresse kopieren: der Knopf erscheint nur, wenn der Browser die Zwischenablage anbietet.
 export function initContact(root = document) {
   const button = root.querySelector('[data-copy-email]');
-  const status = root.querySelector('#kontakt [role="status"]');
+  const status = root.querySelector('[data-copy-status]');
   if (!button || !status) return;
   const email = button.getAttribute('data-copy-email');
   if (!navigator.clipboard?.writeText) return;

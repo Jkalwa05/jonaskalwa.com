@@ -4,12 +4,8 @@ import { build } from 'esbuild';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { document } from '../src/layout.mjs';
-import { home, SECTIONS } from '../src/pages/home.mjs';
-import { impressum, datenschutz } from '../src/pages/legal.mjs';
-import { notFound } from '../src/pages/not-found.mjs';
-import { lebenslauf } from '../src/pages/lebenslauf.mjs';
-import { cubes } from '../src/sections/cubes.mjs';
-import { designSystem } from '../src/pages/design-system.mjs';
+import { PAGES, SECTIONS } from '../src/pages/index.mjs';
+import { deckNav } from '../src/sections/deck-nav.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = path.join(root, 'dist');
@@ -22,20 +18,19 @@ async function write(rel, content) {
   await fs.writeFile(file, content);
 }
 
-const pages = [
-  ['index.html', { title: 'Kalwa Software | Software, Websites und Automatisierungen', description: 'Jonas Kalwa entwickelt Websites, individuelle Anwendungen und Automatisierungen für Menschen und Betriebe in ganz Deutschland.', path: '/', body: home(site), bodyClass: 'has-cubes', cubes: cubes(SECTIONS) }],
-  ['lebenslauf/index.html', { title: 'Lebenslauf | Kalwa Software', description: 'Werdegang von Jonas Kalwa: Beruf, Studium, Hackathons und Schwerpunkte.', path: '/lebenslauf/', body: lebenslauf(site, cv) }],
-  ['impressum/index.html', { title: 'Impressum | Kalwa Software', description: 'Impressum von Jonas Kalwa, Kalwa Software.', path: '/impressum/', body: impressum(site) }],
-  ['datenschutz/index.html', { title: 'Datenschutz | Kalwa Software', description: 'Datenschutzhinweise von Kalwa Software.', path: '/datenschutz/', body: datenschutz(site) }],
-  ['design-system/index.html', { title: 'Design-System | Kalwa Software', description: 'Interne Komponentenreferenz.', path: '/design-system/', body: designSystem(), noindex: true }],
-  ['404.html', { title: 'Seite nicht gefunden | Kalwa Software', description: 'Diese Seite gibt es nicht.', path: '/404.html', body: notFound(site), noindex: true }],
-];
-for (const [rel, p] of pages) await write(rel, document({ site, ...p }));
+for (const p of PAGES) {
+  const rel = p.file || (p.path === '/' ? 'index.html' : p.path.slice(1) + 'index.html');
+  // Die Startseite ist eine Folge fester Szenen; die Szenen-Navigation steht nur dort.
+  const onepager = p.path === '/';
+  await write(rel, document({ site, title: p.title, description: p.description, path: p.path, noindex: p.noindex, body: p.render(site, cv), ...(onepager ? { deck: true, sections: deckNav(SECTIONS) } : {}) }));
+}
 await write('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /design-system/\n');
 
 // Alter Lebenslauf-Link bleibt erreichbar.
 await write('cv.html', `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=/lebenslauf/"><title>Lebenslauf | Kalwa Software</title><meta name="robots" content="noindex,nofollow"></head><body><h1>Lebenslauf</h1><p><a href="/lebenslauf/">Zum Lebenslauf</a></p></body></html>\n`);
 
 await build({ absWorkingDir: root, entryPoints: { styles: 'src/css/main.css' }, outdir: 'dist', bundle: true, minify: true, loader: { '.woff2': 'file' }, external: ['/assets/*'], logLevel: 'warning' });
-await build({ absWorkingDir: root, entryPoints: { app: 'src/js/main.js' }, outdir: 'dist', bundle: true, format: 'esm', minify: true, target: ['es2022'], legalComments: 'eof', logLevel: 'warning' });
-console.log(`Site gebaut: ${pages.length} Seiten, ${SECTIONS.length} Abschnitte, styles.css, app.js.`);
+// app.js bleibt klein; die 3D-Bühne liegt in einem eigenen Paket und lädt erst danach.
+await fs.rm(path.join(dist, 'chunks'), { recursive: true, force: true });
+await build({ absWorkingDir: root, entryPoints: { app: 'src/js/main.js' }, outdir: 'dist', bundle: true, splitting: true, chunkNames: 'chunks/[name]-[hash]', format: 'esm', minify: true, target: ['es2022'], legalComments: 'eof', logLevel: 'warning' });
+console.log(`Site gebaut: ${PAGES.length} Seiten, ${SECTIONS.length} Abschnitte auf der Startseite, styles.css, app.js.`);

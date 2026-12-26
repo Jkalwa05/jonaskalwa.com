@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kontakt | Kalwa Software</title>
+<meta name="description" content="Schreib Jonas Kalwa, was du brauchst: eine Website, einen eigenen Ablauf oder eine Idee für Software.">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<script>(function(d,w){var c=d.documentElement,k=c.classList,a=null;k.add('js');try{a=sessionStorage.getItem('animation')}catch(e){}var on=a?a==='an':!matchMedia('(prefers-reduced-motion: reduce)').matches;if(on)k.add('motion');try{var g=d.createElement('canvas').getContext('webgl2');if(g){k.add('gl-can');if(on){k.add('gl-ok');if(innerHeight>=540)k.add('gl')}var x=g.getExtension('WEBGL_lose_context');x&&x.loseContext()}}catch(e){}w.__guard=setTimeout(function(){k.remove('motion','gl','gl-ok','gl-can')},5000)})(document,window)</script>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/kalwa-display.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Kalwa Software, Startseite">kalwa software</a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Menü öffnen"><span></span><span></span></button>
+  <nav id="navigation" class="main-nav" aria-label="Hauptnavigation">
+    <a href="/leistungen/">Leistungen</a><a href="/projekte/">Projekte</a><a href="/ueber-mich/">Über mich</a><a href="/lebenslauf/">Lebenslauf</a>
+    <a class="button button--small button--ghost" href="/kontakt/">Projekt besprechen</a>
+  </nav>
+</header>
+
+
+<main id="inhalt">
+<section id="kontakt" class="contact-page page-first" aria-labelledby="kontakt-title">
+  <div class="wrap">
+    <div class="contact-page-grid">
+      <div class="contact-intro">
+        <h1 id="kontakt-title">Was möchtest du <span class="loop">leichter</span> machen?</h1>
+        <p class="lead">Schreib mir, was du brauchst. Ich melde mich persönlich.</p>
+        <div class="contact-direct-box">
+          <p>Lieber direkt? <a class="link" href="mailto:kalwajonas@gmail.com">kalwajonas@gmail.com</a></p>
+          <button class="button button--ghost button--small" type="button" data-copy-email="kalwajonas@gmail.com" hidden>Adresse kopieren</button>
+          <p class="status" data-copy-status role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="contact-form-wrap">
+        <form class="contact-form" id="kontaktformular" action="mailto:kalwajonas@gmail.com?subject=Projektanfrage&amp;body=" method="post" enctype="text/plain" data-endpoint="" data-email="kalwajonas@gmail.com" aria-labelledby="form-title">
+          <h2 id="form-title" class="form-title">Deine Anfrage</h2>
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-error">
+            <p class="field__error" id="f-name-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-email">E-Mail-Adresse</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-error">
+            <p class="field__error" id="f-email-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-firma">Unternehmen <span class="field__optional">(optional)</span></label>
+            <input id="f-firma" name="firma" type="text" autocomplete="organization" aria-describedby="f-firma-error">
+            <p class="field__error" id="f-firma-error" hidden></p>
+          </div>
+          <fieldset class="field field--choices">
+            <legend>Worum geht es? <span class="field__optional">(optional)</span></legend>
+            <div class="choices"><label class="choice"><input type="radio" name="thema" value="website"><span>Website</span></label><label class="choice"><input type="radio" name="thema" value="software"><span>Individuelle Software</span></label><label class="choice"><input type="radio" name="thema" value="automation"><span>Automatisierung &amp; KI</span></label><label class="choice"><input type="radio" name="thema" value="objelis"><span>objelis</span></label><label class="choice"><input type="radio" name="thema" value="anderes"><span>Etwas anderes</span></label></div>
+          </fieldset>
+          <div class="field">
+            <label for="f-nachricht">Deine Nachricht</label>
+            <p class="field__hint" id="f-nachricht-hint">Was soll leichter werden, was kostet dich gerade Zeit? Ein paar Sätze reichen.</p><textarea id="f-nachricht" name="nachricht" rows="6" required aria-describedby="f-nachricht-hint f-nachricht-error"></textarea>
+            <p class="field__error" id="f-nachricht-error" hidden></p>
+          </div>
+          <div class="field field--trap" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <p class="form-note">Ich nutze deine Angaben nur, um deine Anfrage zu beantworten. Mehr dazu in der <a class="link" href="/datenschutz/">Datenschutzerklärung</a>.</p>
+          <div class="form-actions"><button class="button" type="submit">Anfrage senden <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+          <p class="status form-status" data-form-status role="status" aria-live="polite"></p>
+          <div class="form-fallback" data-form-fallback hidden>
+            <p>Der Versand über das Formular ist noch nicht freigeschaltet. Deine Nachricht geht nicht verloren: Öffne sie als E-Mail-Entwurf und schick sie selbst ab.</p>
+            <a class="button" data-fallback-link href="mailto:kalwajonas@gmail.com">E-Mail mit deiner Nachricht öffnen <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+          </div>
+        </form>
+        <div class="form-done" data-form-done hidden tabindex="-1">
+          <h2>Danke, deine Anfrage ist angekommen.</h2>
+          <p>Ich lese sie persönlich und melde mich bei dir.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-top">
+    <div class="footer-brand">
+      <p class="footer-tagline">Websites, individuelle Software und Automatisierungen.</p>
+      <a class="link" href="mailto:kalwajonas@gmail.com">kalwajonas@gmail.com</a>
+    </div>
+    <div class="footer-col"><h2>Projekte</h2><ul><li><a href="/projekte/polarstahl/">Polarstahl</a></li><li><a href="/projekte/ak-rund-ums-haus/">AK rund ums Haus</a></li><li><a href="/projekte/objelis/">objelis</a></li></ul></div>
+    <div class="footer-col"><h2>Kalwa Software</h2><ul><li><a href="/leistungen/">Leistungen</a></li><li><a href="/ueber-mich/">Über mich</a></li><li><a href="/lebenslauf/">Lebenslauf</a></li><li><a href="/kontakt/">Kontakt</a></li></ul></div>
+    <div class="footer-col"><h2>Woanders</h2><ul><li><a href="https://www.linkedin.com/in/jonas-kalwa/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (öffnet in neuem Tab)</span></a></li><li><a href="https://github.com/Jkalwa05" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (öffnet in neuem Tab)</span></a></li></ul></div>
+    <div class="footer-col"><h2>Rechtliches</h2><ul><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li></ul></div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 Jonas Kalwa</span>
+    <span>Vechta / Osnabrück</span>
+    <a href="#top">Nach oben</a>
+  </div>
+  <p class="wordmark" aria-hidden="true">kalwa software</p>
+</footer>
+</body>
+</html>

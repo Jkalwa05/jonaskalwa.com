@@ -12,7 +12,7 @@ for(const file of htmlFiles){
   if((source.match(/<h1[\s>]/g)||[]).length!==1)failures.push(`${file}: expected one h1`);
   for(const [,ref] of source.matchAll(/(?:src|href)="([^"]+)"/g)){
     if(/^(https?:|mailto:|tel:|data:)/.test(ref))continue;
-    const [pathname,hash]=ref.split('#');
+    const [pathname,hash]=ref.split('?')[0].split('#');
     let target=pathname?path.resolve(pathname.startsWith('/')?root:path.dirname(file),pathname.replace(/^\//,'')):file;
     const stat=await fs.stat(target).catch(()=>null);
     if(stat?.isDirectory())target=path.join(target,'index.html');

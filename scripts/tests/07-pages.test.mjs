@@ -19,8 +19,8 @@ test('Lebenslauf: alle Einträge sichtbar ohne Klick, ein h1, keine Aufklapper',
       for (const e of g.entries) { assert.ok(text.includes(e.title), e.title); assert.ok(text.includes(e.period), e.period); if (e.text) assert.ok(text.includes(norm(e.text)), e.text.slice(0, 40)); }
     }
     for (const x of cv.extras) { assert.ok(text.includes(x.title)); assert.ok(text.includes(norm(x.text))); }
-    assert.ok(text.includes('IBM AI Developer') && text.includes('Seit November 2026'));
-    const hidden = await page.locator('main *').evaluateAll(els => els.filter(e => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return e.textContent.trim() && (s.display === 'none' || s.visibility === 'hidden'); }).length);
+    assert.ok(text.includes('IBM AI Developer') && text.includes('Seit Januar 2027') && !/Founder|Student und/.test(text) && text.includes('AI-Innovationsmanager'));
+    const hidden = await page.locator('main *').evaluateAll(els => els.filter(e => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return e.textContent.trim() && !e.closest('[aria-hidden]') && (s.display === 'none' || s.visibility === 'hidden'); }).length);
     assert.equal(hidden, 0);
   });
 });
@@ -69,7 +69,7 @@ test('404: unbekannte Adresse liefert Status 404 mit der Fehlerseite', async () 
   });
 });
 
-test('Design-System: existiert, ist von keiner Seite verlinkt und zeigt Farben, Schrift, Buttons, Flächen, Würfel', async () => {
+test('Design-System: existiert, ist von keiner Seite verlinkt und zeigt Farben, Schrift und Bedienelemente', async () => {
   await withSite(async ({ origin, newPage }) => {
     const page = await newPage();
     for (const p of ['/', '/lebenslauf/', '/impressum/', '/datenschutz/', '/404.html']) {
@@ -78,7 +78,6 @@ test('Design-System: existiert, ist von keiner Seite verlinkt und zeigt Farben, 
     }
     await page.goto(origin + '/design-system/', { waitUntil: 'networkidle' });
     const t = norm(await page.locator('main').innerText());
-    for (const s of ['Farben', 'Typografie', 'Buttons', 'Flächen', 'Würfel', '#2857EB', '#101214']) assert.ok(t.includes(s), s);
-    assert.equal(await page.locator('main .cube').count(), 3);
+    for (const s of ['Farben', 'Schwarz', 'Cyan', 'Magenta', 'Schrift', 'Bedienelemente']) assert.ok(t.includes(s), s);
   });
 });

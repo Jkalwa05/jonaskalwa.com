@@ -22,7 +22,6 @@ function css(token){
  if(typeof v==='object'&&'value'in v)return `${v.value}${v.unit}`;
  return String(v).replace(/\{([^}]+)\}/g,(_,key)=>{const target=entries.get(key);if(!target)throw new Error(`Missing token ${key}`);return `var(--${target.name})`});
 }
-const fonts=await fs.readFile(new URL('brand/font-faces.css',root),'utf8');
-const output=`/* Generated from brand/tokens.json. Edit the source, then npm run build. */\n${fonts}\n:root{\n color-scheme:light;\n${[...entries.values()].map(t=>` --${t.name}:${css(t)};`).join('\n')}\n}\n`;
+const output=`/* Generated from brand/tokens.json. Edit the source, then npm run build. */\n:root{\n color-scheme:dark;\n${[...entries.values()].map(t=>` --${t.name}:${css(t)};`).join('\n')}\n}\n`;
 await fs.writeFile(new URL('dist/tokens.css',root),output);
 console.log(`Design tokens: ${entries.size} primitives, semantic roles and component tokens generated.`);

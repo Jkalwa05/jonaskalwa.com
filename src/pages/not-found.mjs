@@ -1,4 +1,4 @@
-import { arrow } from '../lib-html.mjs';
+import { arrow, still } from '../lib-html.mjs';
 export function notFound() {
-  return `<div class="wrap not-found"><p class="label">Fehler 404</p><h1>Diese Seite<br>gibt es nicht.</h1><p>Die Startseite bringt dich zu meinen Leistungen und Projekten.</p><a class="button" href="/">Zur Startseite ${arrow}</a></div>`;
+  return `<section class="stagehead" data-gl="cursor-broken">${still('zeiger-404', 'still--right')}<div class="wrap copy"><h1>Diese Seite gibt es nicht.</h1><p class="lead">Hier hat ein Schnitt nicht gestimmt.</p><a class="button" href="/">Zur Startseite ${arrow}</a></div></section>`;
 }

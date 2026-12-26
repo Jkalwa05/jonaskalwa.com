@@ -11,45 +11,10 @@
   "links": {
     "linkedin": "https://www.linkedin.com/in/jonas-kalwa/",
     "github": "https://github.com/Jkalwa05",
-    "ak": "https://ak-rundum.com"
+    "ak": "https://ak-rundum.com",
+    "polarstahl": "https://www.polarstahl.de"
   },
-  "nav": [
-    {
-      "href": "/#leistungen",
-      "label": "Leistungen"
-    },
-    {
-      "href": "/#praxis",
-      "label": "Projekte"
-    },
-    {
-      "href": "/#ueber-mich",
-      "label": "Über mich"
-    },
-    {
-      "href": "/lebenslauf/",
-      "label": "Lebenslauf"
-    }
-  ],
   "assets": {
-    "akDesktop": {
-      "src": "/assets/ak-website-desktop.webp",
-      "width": 1440,
-      "height": 1000,
-      "alt": "Die von Jonas entwickelte Website des Handwerksbetriebs AK rund ums Haus mit Leistungen und direkter Kontaktmöglichkeit."
-    },
-    "akDetail": {
-      "src": "/assets/ak-website-detail.webp",
-      "width": 1440,
-      "height": 1000,
-      "alt": "Echter Website-Ausschnitt mit den Handwerksleistungen von AK rund ums Haus: Möbelaufbau, Türen und Bodenarbeiten."
-    },
-    "akMobile": {
-      "src": "/assets/ak-website-mobile.webp",
-      "width": 780,
-      "height": 1688,
-      "alt": "Die Website von AK rund ums Haus auf dem Smartphone: klare Leistungen und direkt erreichbare Kontaktbuttons."
-    },
     "akCardPhoto": {
       "src": "/assets/ak-visitenkarten-foto.webp",
       "width": 1200,
@@ -62,23 +27,188 @@
       "height": 780,
       "alt": "Detailansicht des anhand des Fotos nachgebauten Visitenkarten-Layouts."
     },
-    "objelisSite": {
-      "src": "/assets/objelis-website.webp",
-      "width": 1440,
-      "height": 1000,
-      "alt": "Der aktuelle Entwicklungsstand der objelis-Website: ein vermessenes Smartphone als grünes Linienmodell auf schwarzem Hintergrund."
-    },
     "portrait": {
-      "src": "/assets/jonas-kalwa.webp",
-      "width": 900,
-      "height": 871,
+      "src": "/assets/jonas-kalwa-portrait.webp",
+      "width": 886,
+      "height": 886,
       "alt": "Jonas Kalwa, Gründer und Entwickler von Kalwa Software."
     },
-    "objelisModel": {
-      "src": "/assets/objelis-modell.webp",
-      "width": 1200,
-      "height": 1200,
-      "alt": "Drahtgittermodell eines Smartphones aus der Entwicklung von objelis."
+    "psStart": {
+      "base": "polarstahl-start",
+      "widths": [
+        960,
+        1600,
+        2560,
+        3840
+      ],
+      "ratio": [
+        16,
+        10
+      ],
+      "alt": "Startseite des Onlineshops von Polarstahl: der Couchtisch Marohu aus schwarzem Stahl und Eiche, darüber die Zeile „Designmöbel und Wohnaccessoires“."
+    },
+    "psBuna": {
+      "base": "polarstahl-buna",
+      "widths": [
+        960,
+        1600,
+        2560,
+        3840
+      ],
+      "ratio": [
+        16,
+        10
+      ],
+      "alt": "Shop-Abschnitt „Unsere Auswahl für dein Zuhause“ mit der Espressobar Buna, Maßen, Preis und Knopf zum Produkt."
+    },
+    "psProdukte": {
+      "base": "polarstahl-produkte",
+      "widths": [
+        960,
+        1600,
+        2560,
+        3840
+      ],
+      "ratio": [
+        16,
+        10
+      ],
+      "alt": "Produktraster im Shop: Couchtisch, Garderobe, Schuhregal, Serviertablett, Schuhlöffel und Kerzenplatte mit wählbaren Farben."
+    },
+    "psGebrauch": {
+      "base": "polarstahl-gebrauch",
+      "widths": [
+        960,
+        1600,
+        2560,
+        3840
+      ],
+      "ratio": [
+        16,
+        10
+      ],
+      "alt": "Shop-Abschnitt „In Gebrauch“ mit Fotos der Möbel in echten Wohnungen."
+    },
+    "psKonfigurator": {
+      "base": "polarstahl-konfigurator",
+      "widths": [
+        960,
+        1600,
+        2560,
+        3840
+      ],
+      "ratio": [
+        16,
+        10
+      ],
+      "alt": "Der Konfigurator: Produkt, Holzöl und Stahlfarbe wählen, daneben die Vorschau der Espressobar in Polarblau."
+    },
+    "psMobil": {
+      "base": "polarstahl-mobil",
+      "widths": [
+        390,
+        780,
+        1170
+      ],
+      "ratio": [
+        390,
+        844
+      ],
+      "alt": "Der Shop von Polarstahl auf dem Smartphone."
+    },
+    "akStart": {
+      "base": "ak-start",
+      "widths": [
+        960,
+        1600,
+        2560,
+        3840
+      ],
+      "ratio": [
+        16,
+        10
+      ],
+      "alt": "Startseite von AK rund ums Haus: „Handwerker in Vechta und drumherum“ mit Auswahl der Leistungen."
+    },
+    "akLeistungen": {
+      "base": "ak-leistungen",
+      "widths": [
+        960,
+        1600,
+        2560,
+        3840
+      ],
+      "ratio": [
+        16,
+        10
+      ],
+      "alt": "Leistungsübersicht von AK rund ums Haus mit Fotos zu Möbelaufbau, Türen, Böden und Trockenbau."
+    },
+    "akMobil": {
+      "base": "ak-mobil",
+      "widths": [
+        390,
+        780,
+        1170
+      ],
+      "ratio": [
+        390,
+        844
+      ],
+      "alt": "Die Website von AK rund ums Haus auf dem Smartphone mit Knöpfen für Anruf, WhatsApp und Anfrage."
+    },
+    "psMobilBuna": {
+      "base": "polarstahl-mobil-buna",
+      "widths": [
+        390,
+        780,
+        1170
+      ],
+      "ratio": [
+        390,
+        844
+      ],
+      "alt": "Die Espressobar Buna im Shop auf dem Smartphone, mit Maßen und Preis."
+    },
+    "psMobilKonf": {
+      "base": "polarstahl-mobil-konfigurator",
+      "widths": [
+        390,
+        780,
+        1170
+      ],
+      "ratio": [
+        390,
+        844
+      ],
+      "alt": "Der Konfigurator auf dem Smartphone: Holzöl und Stahlfarbe wählen."
+    },
+    "oiSpritze": {
+      "base": "objelis-spritze",
+      "widths": [
+        600,
+        900,
+        1200
+      ],
+      "ratio": [
+        1,
+        1
+      ],
+      "alt": "3D-Modell einer Spritze auf Karopapier, darüber der Weg, den die Kamera beim Filmen genommen hat."
+    },
+    "oiApp": {
+      "base": "objelis-app",
+      "widths": [
+        640,
+        960,
+        1280
+      ],
+      "ratio": [
+        1280,
+        800
+      ],
+      "alt": "Die objelis-App zeigt eine gescannte Spritze mit den Maßen 104,5 mal 12,9 mal 22,9 Millimeter und dem Knopf für den 3D-Druck-Export."
     }
-  }
+  },
+  "contactEndpoint": ""
 }

@@ -1,6 +1,6 @@
-# Kalwa Software, lokale Website
+# Kalwa Software
 
-Objelis-Corporate-Design in Weiß und Blau für Kalwa Software. Details: `DESIGN.md`.
+Schwarz, Cyan und Magenta: acht feste Szenen mit 3D, eine Wischbewegung je Szene. Details: `DESIGN.md`.
 
 ```sh
 npm install
@@ -11,4 +11,4 @@ npm test        # Playwright-Prüfungen gegen einen lokalen Testserver (Port 418
 
 Der Testbrowser kommt aus dem Playwright-Cache; bei Bedarf `CHROME_PATH` auf eine Chromium-Binärdatei setzen.
 
-Alle Arbeiten bleiben unter diesem Ordner. Keine Veröffentlichung ohne ausdrückliche Freigabe.
+Entwickelt wird lokal. Ein Push auf `main` geht über Vercel direkt live und braucht vorher eine ausdrückliche Freigabe.

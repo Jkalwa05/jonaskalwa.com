@@ -1,0 +1,94 @@
+/* Szenen der Startseite. Grundfassung: normale Abschnitte untereinander, vollständig ohne JavaScript und 3D. */
+.layer{position:relative;display:grid;align-items:center;gap:2rem;padding-block:calc(var(--sec) * .5)}
+.copy{display:grid;gap:clamp(1.25rem,2vw,3rem);justify-items:start}
+.copy-end{display:grid;gap:clamp(1rem,1.5vw,2rem);justify-items:start}
+.actions{align-items:center;column-gap:1.75rem}
+.scene h1{font-size:var(--fs-hero);line-height:.98;letter-spacing:-.045em;max-width:9ch}
+.scene h2:not(.sr-only),.scene .copy h3{font-size:var(--fs-scene);line-height:1;letter-spacing:-.045em;max-width:11ch}
+.scene .copy h3.is-long{max-width:14ch}
+.dims{display:none}
+.dims span{position:absolute;left:0;top:0;opacity:0}
+.dims b{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:#000;border-radius:99rem;color:var(--ink);padding:.15rem .7rem;font:400 .9375rem/1.3 var(--text)}
+.layer--hero{padding-top:calc(var(--nav-h) + 2rem)}
+.about-grid{display:grid;gap:2.5rem 7vw;align-items:center}
+.portrait{width:min(100%,26rem)}
+.portrait img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover}
+/* Schluss: „Was willst du 2027 leichter machen?“ */
+.scene .layer--year h2{max-width:none}
+.layer--year .line{display:block}
+.year{display:block;margin-block:.12em;font:400 clamp(8rem,36vw,86rem)/.86 var(--accent);letter-spacing:-.03em;color:var(--cyan)}
+@media (min-width:900px){
+  .layer:has(>.still){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .layer>.still{order:2;width:min(100%,78svh);justify-self:center}
+  .about-grid{grid-template-columns:minmax(0,42fr) minmax(0,48fr);justify-content:space-between}
+  .portrait{width:min(100%,54svh);justify-self:center}
+}
+@media (max-width:899px){.layer>.still{max-width:22rem;justify-self:center}}
+/* Zwei Projekte, ein schräger Schnitt. Ohne 3D: zwei schräg geschnittene Bilder, die ineinandergreifen */
+.layer--split{align-items:start;padding-inline:var(--edge);gap:3rem 0}
+.half{display:grid;gap:1.5rem}
+.half .copy{gap:.75rem}
+.scene .half .copy h3{max-width:none;font-size:clamp(1.8rem,9.2vw,2.25rem)}
+@media (min-width:900px){.scene .half .copy h3{font-size:clamp(1.9rem,3.5vw,7rem)}}
+.half-media img{width:100%;height:auto;border-radius:var(--radius)}
+@media (min-width:900px){
+  .layer--split{grid-template-columns:1fr 1fr}
+  .half--a .half-media img{clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
+  .half--b .half-media img{clip-path:polygon(17% 0,100% 0,100% 100%,-1% 100%)}
+  .half--b .half-media{margin-left:-9%}
+  .half--b .half-media img{aspect-ratio:1.744;object-fit:cover;object-position:top}
+  .half--b .copy{padding-left:2rem}
+}
+
+/* Bühne: jede Szene liegt fest im Bild. js/deck.js setzt --on von 0 bis 1, die Überschrift steigt dabei hinter einer Kante hoch. */
+html.gl[data-deck]{overscroll-behavior:none;touch-action:pan-x pinch-zoom}
+html.gl[data-deck] .scene{height:calc(var(--n) * 100svh)}
+html.gl[data-deck] .layer{--on:0;position:fixed;inset:0 0 auto;height:100svh;padding-block:var(--nav-h) 0;grid-template-columns:minmax(0,1fr);pointer-events:none}
+html.gl[data-deck] #start .layer{--on:1}
+html.gl[data-deck] .layer.is-on{pointer-events:auto}
+html.gl[data-deck] .layer .copy>*,html.gl[data-deck] .portrait{opacity:var(--on)}
+html.gl[data-deck] .layer :is(h1,h2,h3):not(.sr-only){clip-path:inset(-.15em -6em calc((1 - var(--on)) * 100% - .25em));transform:translate3d(0,calc((1 - var(--on)) * .7em),0)}
+html.gl[data-deck] .layer .copy-end{transform:translate3d(0,calc((1 - var(--on)) * 1.5rem),0)}
+html.gl[data-deck] .dims{display:block;position:fixed;inset:0;pointer-events:none}
+/* Jahreszahl: Der Platzhalter im Text bleibt unsichtbar, die Blöcke in js/gl/swarm.js füllen genau seine Fläche */
+html.gl[data-deck] .layer--year .copy{height:100%;grid-template-rows:minmax(0,1fr) auto}
+html.gl[data-deck] .layer--year h2{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;width:100%;clip-path:none;transform:none}
+html.gl[data-deck] .layer--year .line{clip-path:inset(-.15em -6em calc((1 - var(--on)) * 100% - .25em));transform:translate3d(0,calc((1 - var(--on)) * .7em),0)}
+html.gl[data-deck] .year{margin:0;font-size:1rem;color:transparent;overflow:hidden}
+/* Diese Titel stehen als Wort im Raum, siehe js/gl/words.js */
+html.gl[data-deck] .layer--word h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0}
+/* Mit 3D: Bilder und Schnitt zeichnet js/gl/split.js, hier liegen nur die Texte. Jeder Link füllt seine Hälfte bis zum Schnitt */
+html.gl[data-deck] .layer.layer--split{padding:0;align-items:stretch;gap:0}
+html.gl[data-deck] .half{display:contents}
+html.gl[data-deck] .half-media{display:none}
+html.gl[data-deck] .half .copy{grid-area:1/1;margin-inline:var(--edge);justify-self:start;align-self:start;transition:opacity var(--dur-2) linear}
+html.gl[data-deck] .half .copy h3{white-space:nowrap}
+html.gl[data-deck] .half .link::after{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% 43%,0 57%)}
+html.gl[data-deck] .half--b .link::after{clip-path:polygon(0 57%,100% 43%,100% 100%,0 100%)}
+html.gl[data-deck] .half--a .copy{margin-top:calc(var(--nav-h) + .5rem)}
+html.gl[data-deck] .half--b .copy{align-self:end;margin-bottom:4.75rem}
+html.gl[data-deck] .layer--split[data-focus="0"] .half--b .copy,html.gl[data-deck] .layer--split[data-focus="1"] .half--a .copy{opacity:.6}
+@media (min-aspect-ratio:95/100){
+  html.gl[data-deck] .half .link::after{clip-path:polygon(0 0,62% 0,38% 100%,0 100%)}
+  html.gl[data-deck] .half--b .link::after{clip-path:polygon(62% 0,100% 0,100% 100%,38% 100%)}
+  html.gl[data-deck] .half--a .copy{align-self:end;margin:0 var(--edge) 9svh}
+  html.gl[data-deck] .half--b .copy{align-self:start;margin:calc(10svh + 2.25rem) var(--edge) 0 63.5vw}
+}
+
+@media (min-width:900px){
+  html.gl[data-deck] .layer>.copy{align-self:center;max-width:none}
+  html.gl[data-deck] .copy--split{position:absolute;inset-inline:0;grid-template-columns:minmax(0,1fr) minmax(0,23rem);justify-content:space-between;gap:4rem;padding-right:calc(var(--edge) + 5rem)}
+  html.gl[data-deck] .copy--split h3{max-width:none}
+  html.gl[data-deck] .copy--split.copy--low{bottom:4.25rem;align-items:end}
+  html.gl[data-deck] .copy--split.copy--high{top:calc(var(--nav-h) + 2.5rem);align-items:start}
+  html.gl[data-deck] .layer>.copy--low:not(.copy--split){align-self:end;padding-bottom:4.25rem}
+  html.gl[data-deck] .layer--year .copy{align-self:stretch;padding-block:1.5rem 4.25rem}
+  html.gl[data-deck] .layer--year .copy-end{position:absolute;right:calc(var(--edge) + 5rem);bottom:4.25rem;grid-auto-flow:column;align-items:center;gap:2rem}
+}
+@media (max-width:899px){
+  html.gl[data-deck] .layer{align-items:end;padding-bottom:4.5rem}
+  html.gl[data-deck] .layer--about .about-grid{height:100%;align-content:space-evenly}
+  html.gl[data-deck] .portrait{width:min(62vw,34svh);justify-self:center}
+}
+.veil{position:fixed;inset:0;z-index:30;background:#000;opacity:0;pointer-events:none;transition:opacity .24s linear}
+.veil.is-on{opacity:1}

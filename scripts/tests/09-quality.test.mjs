@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { withSite } from '../lib/harness.mjs';
 
-const PAGES = ['/', '/lebenslauf/', '/impressum/', '/datenschutz/', '/404.html', '/design-system/'];
+const PAGES = ['/', '/leistungen/', '/projekte/', '/projekte/polarstahl/', '/projekte/ak-rund-ums-haus/', '/projekte/objelis/', '/ueber-mich/', '/kontakt/', '/lebenslauf/', '/impressum/', '/datenschutz/', '/404.html', '/design-system/'];
 
 async function settle(page) {
-  await page.waitForFunction(() => window.__heroDoneAt || !document.querySelector('#start'));
+  await page.waitForSelector('html[data-page-ready]');
   const h = await page.evaluate(() => document.documentElement.scrollHeight);
-  for (let y = 0; y <= h; y += 500) { await page.evaluate(v => scrollTo({ top: v, behavior: 'instant' }), y); await page.waitForTimeout(90); }
+  for (let y = 0; y <= h; y += 700) { await page.evaluate(v => scrollTo({ top: v, behavior: 'instant' }), y); await page.waitForTimeout(40); }
   await page.waitForTimeout(1500);
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForTimeout(300);
@@ -29,7 +29,7 @@ test('Qualität: axe (WCAG 2.2 AA) ohne Verstöße auf allen Seiten bei 390 und 
 
 test('Qualität: kein horizontales Scrollen bei 320 bis 2560 px und im 200-%-Reflow', async () => {
   await withSite(async ({ origin, newPage }) => {
-    for (const width of [320, 390, 640, 768, 1024, 1440, 1920, 2560]) for (const p of ['/', '/lebenslauf/']) {
+    for (const width of [320, 390, 640, 768, 1024, 1440, 1920, 2560]) for (const p of ['/', '/projekte/polarstahl/', '/lebenslauf/']) {
       const page = await newPage({ viewport: { width, height: width < 700 ? 800 : 900 } });
       await page.goto(origin + p, { waitUntil: 'networkidle' });
       await settle(page);
@@ -48,19 +48,21 @@ test('Qualität: kein horizontales Scrollen bei 320 bis 2560 px und im 200-%-Ref
 test('Qualität: Tastaturdurchlauf erreicht alle bedienbaren Elemente mit sichtbarem Fokus', async () => {
   await withSite(async ({ origin, newPage }) => {
     const page = await newPage();
-    await page.goto(origin + '/', { waitUntil: 'networkidle' });
+    for (const route of ['/', '/ueber-mich/']) {
+    await page.goto(origin + route, { waitUntil: 'networkidle' });
     await settle(page);
-    const expected = await page.evaluate(() => [...document.querySelectorAll('a[href], button:not([hidden])')].filter(e => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return s.visibility !== 'hidden' && s.display !== 'none' && !e.closest('[hidden]') && !e.classList.contains('skip-link'); }).length);
+    const expected = await page.evaluate(() => [...document.querySelectorAll('a[href], button:not([hidden])')].filter(e => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && s.visibility !== 'hidden' && s.display !== 'none' && !e.closest('[hidden]') && !e.classList.contains('skip-link'); }).map(a => a.tagName + (a.getAttribute('href') || a.textContent.trim().slice(0, 20))));
     const seen = new Set(); const noRing = [];
-    for (let i = 0; i < expected + 6; i++) {
+    for (let i = 0; i < expected.length + 6; i++) {
       await page.keyboard.press('Tab');
       const info = await page.evaluate(() => { const a = document.activeElement; const s = getComputedStyle(a); return { key: a.tagName + (a.getAttribute('href') || a.textContent.trim().slice(0, 20)), ring: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 1 }; });
       if (info.key.startsWith('BODY')) break; // Fokus hat die Seite verlassen: Durchlauf vollständig
       seen.add(info.key);
       if (!info.ring) noRing.push(info.key);
     }
-    assert.ok(seen.size >= 20, 'Tab erreicht zu wenig: ' + seen.size);
+    assert.ok(expected.every(k => seen.has(k)), 'nicht per Tab erreicht: ' + expected.filter(k => !seen.has(k)));
     assert.deepEqual(noRing, []);
+    }
   });
 });
 
@@ -90,10 +92,12 @@ test('Qualität: Dateigrößen, keine Altlasten und keine verbotenen Muster', as
   const files = ['index.html', 'lebenslauf/index.html', 'impressum/index.html', 'datenschutz/index.html', '404.html', 'design-system/index.html'];
   for (const f of files) {
     const h = await fs.readFile(new URL(f, dist), 'utf8');
-    assert.doesNotMatch(h, /<details|<summary|three\.js|assembly|WebGL/i, f);
+    assert.doesNotMatch(h, /<details|<summary|three\.js|assembly/i, f);
     assert.doesNotMatch(h, /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u, f + ' enthält Emoji');
     assert.doesNotMatch(h.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/g, ''), /\s[–—]\s/, f + ' enthält Gedankenstrich');
   }
-  const cssText = await fs.readFile(new URL('styles.css', dist), 'utf8');
-  assert.doesNotMatch(cssText, /box-shadow|linear-gradient\((?!currentColor)|backdrop-filter/, 'Schatten, Verläufe oder Glas im CSS');
+  // Farbwelt: Schwarz, Cyan, Magenta. Das alte Blau darf nirgends übrig sein.
+  for (const f of ['styles.css', 'tokens.css', 'assets/kalwa-monogram.svg', 'assets/favicon.svg']) assert.doesNotMatch(await fs.readFile(new URL(f, dist), 'utf8'), /#2857eb|#1a49e4/i, f);
+  const chunks = await fs.readdir(new URL('chunks/', dist));
+  assert.equal(chunks.filter(f => f.startsWith('stage-')).length, 1, 'genau ein Paket für die 3D-Bühne: ' + chunks);
 });
