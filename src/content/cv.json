@@ -69,12 +69,17 @@
       "title": "Hackathons & Praxis",
       "entries": [
         {
+          "period": "Berlin · November 2026",
+          "title": "Gästesupport mit KI-Agenten",
+          "text": "Als Product Engineer im Dreierteam beim Big Berlin Hack, Arbio-Track: Prototyp eines KI-Systems, das Gäste per Telefon und Chat betreut und Techniker oder Reinigung selbst beauftragt."
+        },
+        {
           "period": "München · 2026",
           "title": "Von 2D-Zeichnungen zu CAD",
           "text": "Gemeinsame Entwicklung einer Pipeline für die automatische Erzeugung von CAD-Modellen beim Hackathon von {Tech: Europe}."
         },
         {
-          "period": "Berlin · 2026",
+          "period": "Berlin · April 2026",
           "title": "Sichtbarkeit in KI-Suchen",
           "text": "Teamprojekt beim Big Berlin Hack: Markensichtbarkeit in KI-Suchen untersuchen und Ansatzpunkte für Verbesserungen finden."
         },
