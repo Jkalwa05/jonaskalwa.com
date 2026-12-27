@@ -7,6 +7,8 @@ import { state, root, glOn, glPossible } from './state.js';
 initNav();
 initContact();
 initContactForm();
+// Erst messen, wenn die Gestaltung da ist: Safari führt das Skript auf langsamen Leitungen vor dem Stylesheet aus.
+await Promise.all([...document.querySelectorAll('link[rel="stylesheet"]')].filter(l => !l.sheet).map(l => new Promise(done => { l.onload = l.onerror = done; })));
 clearTimeout(window.__guard);
 
 const deck = glPossible() && root.hasAttribute('data-deck') ? initDeck() : null;

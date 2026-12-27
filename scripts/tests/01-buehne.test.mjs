@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { webkit } from 'playwright';
 import { withSite } from '../lib/harness.mjs';
 import { PAGES } from '../../src/pages/index.mjs';
 
@@ -89,6 +90,21 @@ test('Schluss: der Satz läuft durch 2027, der neue Job steht nur im Lebenslauf'
     const page = await open(newPage, origin); await go(page, 7);
     assert.ok(await page.getByRole('heading', { name: 'Was willst du 2027 leichter machen?' }).isVisible());
     for (const path of ['/', '/ueber-mich/', '/leistungen/', '/kontakt/']) assert.doesNotMatch(await (await fetch(origin + path)).text(), /Pöppelmann/, path);
+  });
+});
+
+test('Langsame Leitung in Safari: Kommt das Stylesheet erst nach dem Skript, stimmen die Sprünge trotzdem', async () => {
+  await withSite(async ({ origin }) => {
+    const safari = await webkit.launch();
+    try {
+      for (const viewport of [{ width: 1190, height: 675 }, { width: 390, height: 844 }]) {
+        const page = await safari.newPage({ viewport });
+        await page.route('**/styles.css', async route => { await new Promise(r => setTimeout(r, 900)); await route.continue(); });
+        await page.goto(origin + '/'); await staged(page);
+        await go(page, 4); assert.equal(await page.evaluate(() => scrollY), 4 * viewport.height, 'Szene 4');
+        await go(page, 8); assert.equal(await page.evaluate(() => Math.round(document.documentElement.scrollHeight - innerHeight - scrollY)), 0, 'Fuß'); await page.close();
+      }
+    } finally { await safari.close(); }
   });
 });
 

@@ -135,6 +135,9 @@ export function initDeck() {
     else { layers.forEach(l => l.el.removeAttribute('style')); root.classList.remove('at-end'); }
   };
   addEventListener('resize', refresh);
+  // Ändert sich eine Höhe nachträglich (etwa durch die Schrift im Fuß), gelten sofort die neuen Maße.
+  const sizes = new ResizeObserver(() => { if (run) measure(); else refresh(); });
+  sizes.observe(scenes[0]); sizes.observe(footer);
   measure();
   history.scrollRestoration = 'manual';
   const saved = history.state?.scene; // Zurück-Taste: dieselbe Szene wie beim Verlassen
